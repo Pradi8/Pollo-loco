@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" href="./img/5_background/layers/desert-background.png">
+    <script src="./models/audio.class.js"></script>
+    <script src="./models/drawable-object.class.js"></script>
+    <script src="./models/movable-object.class.js"></script>
+    <script src="./models/bottle.class.js"></script>
+    <script src="./models/game-screen.class.js"></script>
+    <script src="./models/character.class.js"></script>
+    <script src="./models/chicken.class.js"></script>
+    <script src="./models/small_chicken.class.js"></script>
+    <script src="./models/cloud.class.js"></script>
+    <script src="./models/statusbar.class.js"></script>
+    <script src="./models/keyboard.class.js"></script>
+    <script src="./models/world.class.js"></script>
+    <script src="./models/background.class.js"></script>
+    <script src="./models/level.class.js"></script>
+    <script src="./models/statusbar-bottles.class.js"></script>
+    <script src="./models/throwable-object.class.js"></script>
+    <script src="./models/statusbar-health.class.js"></script>
+    <script src="./models/endboss.class.js"></script>
+    <script src="./models/statusbar-endboss.class.js"></script>
+    <script src="./models/coin.class.js"></script>
+    <script src="./models/statusbar-coin.class.js"></script>
+    <script src="./levels/level1.js"></script>
+    <script src="./models/collision.class.js"></script>
+    <script src="./js/game.js"></script>
+    <title>El pollo loco</title>
+</head>
+<body onload="init(); checkOrientation(); initializeSoundMode();">
+    <div class="fullscreen" id="fullscreen">
+        <div class="landscape-format" id="landscapeFormat">Please rotate your device to play the game</div>
+        <h1>EL POLLO LOCO</h1>
+        <div class="canvas-element">
+            <canvas id="canvas" width="720" height="480"><h1>EL POLLO LOCO</h1></canvas>
+            <div class="d-none sound-icon" id="sound-icon">
+                <img class="sound-img" id="sound-img-on" onclick="soundOff()" src="./img/11_icons_gamescreen/sound-on.png" alt="sound-icon">
+            </div>
+            <div class="start-game-icon" id="start-game-icon">
+                <img class="start-game" onclick="startGameIcon()" src="./img/5_background/layers/start-game.png" alt="start-game-icon">
+            </div>
+            <div class="privacy" id="privacyBtn">
+                <img class="information-icon" onclick="showPrivacy()" src="./img/10_icons_startscreen/privacy.png" alt="privacy">
+                <img class="information-icon" onclick="showLegalNotice()" src="./img/10_icons_startscreen/information.png" alt="Impressum">
+            </div>
+            <div class="d-none" id="mobileBtn">
+                <div class="move-btn">
+                    <img class="btn-arrow" id="btn-move-left" src="img/12_mobile_button/arrow-left.png" alt="move-left">
+                    <img class="btn-arrow" id="btn-move-right" src="img/12_mobile_button/arrow-right.png" alt="move-right">
+                </div>
+                <div class="action-btn">
+                    <img class="btn-arrow" id="btn-action-jump" src="img/12_mobile_button/arrow-jump.png" alt="jump">
+                    <img class="btn-d" id="btn-action-throw" src="img/12_mobile_button/button-d.png" alt="throw">
+                </div>
+            </div>
+            <div class="fullscreen-icon-content" id="fullscreen-icon-content">
+                <img class="fullscreen-icon" id="fullscreen-icon" onclick="showFullscreen()" src="./img/10_icons_startscreen/arrow-up-fullscreen.png" alt="fullscreen-icon">
+                <img class="d-none" id="exit-fullscreen-icon" onclick="closeFullscreen()" src="./img/10_icons_startscreen/exit-fullscreen.png" alt="exit-fullscreen-icon">
+            </div>
+            <div class="d-none" id="gameWonScreen">
+                <img class="btn-back-to-home" onclick="backToHomeButton()" src="./img/5_background/layers/button-back-to-home.png" alt="button to homescreen">
+                <img class="btn-back-to-home" onclick="restartTheGame()" src="./img/5_background/layers/button-restart.png" alt="restart game">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
