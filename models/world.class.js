@@ -206,6 +206,7 @@ class World {
         this.bottles = new StatusbarBottles();
         this.statusBarCoins = new StatusbarCoin();
         this.statusBarHealth = new StatusbarHealth();
+        this.healthEndboss = new StatusbarEndboss();
     }
 
     /**
