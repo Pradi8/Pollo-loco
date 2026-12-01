@@ -1,6 +1,7 @@
 class World {
     startScreen = new Gamescreen();
     sound;
+    timer;
     canvas;
     ctx;
     character;
@@ -118,6 +119,8 @@ class World {
             this.restartGame = false;
             this.gameOver = false;
             this.readyToStartGame();
+            this.timer = new Timer(this.ctx);
+            this.timer.startTimer();
             this.draw();
         }  else if (!startScreenActive) {
             this.gameanimationId = requestAnimationFrame(() => this.startGame());
@@ -159,6 +162,7 @@ class World {
                 this.sound.game_over.play();
             }      
             this.drawGameOverScreen();
+            this.timer.stopTimer();
         }
     }
 
@@ -171,6 +175,7 @@ class World {
                 this.sound.win_game.play();
         }      
         this.drawWinGameScreen();
+        this.timer.stopTimer();
     }
 
     /**
@@ -223,6 +228,7 @@ class World {
         this.showObjects();
         this.showEnemies();
         this.ctx.translate(-this.camera_x, 0); 
+        this.timer.drawTimer();
         this.animationId = requestAnimationFrame(() => this.draw());
     }
 
