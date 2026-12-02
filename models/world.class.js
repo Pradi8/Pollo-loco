@@ -2,6 +2,7 @@ class World {
     startScreen = new Gamescreen();
     sound;
     timer;
+    score;
     canvas;
     ctx;
     character;
@@ -19,6 +20,7 @@ class World {
     constructor(canvas) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
+        this.score = new Score(this.ctx);
         this.keyboard = new Keyboard(this);  
         this.sound = new Sounds(this); 
         this.drawStartScreen();
@@ -121,6 +123,7 @@ class World {
             this.readyToStartGame();
             this.timer = new Timer(this.ctx);
             this.timer.startTimer();
+            this.score = new Score(this.ctx);
             this.draw();
         }  else if (!startScreenActive) {
             this.gameanimationId = requestAnimationFrame(() => this.startGame());
@@ -229,6 +232,7 @@ class World {
         this.showEnemies();
         this.ctx.translate(-this.camera_x, 0); 
         this.timer.drawTimer();
+        this.score.drawScore();
         this.animationId = requestAnimationFrame(() => this.draw());
     }
 

@@ -47,6 +47,7 @@ class Collision extends MovableObject{
         this.level.salsaBottle.forEach(bottle => {
             if(this.world.character.isColliding(bottle)) {
                 this.world.bottles.collectedBottles++;
+                this.world.score.score += 10;
                 if(!this.world.sound.playSound) {
                     this.world.sound.bottle_collect.play();
                 }
@@ -80,6 +81,7 @@ class Collision extends MovableObject{
         this.level.coin.forEach(coins => {
             if(this.world.character.isColliding(coins)) {
                 this.world.statusBarCoins.collectedCoins++;
+                this.world.score.score += 10;
                 if(!this.world.sound.playSound) {
                     this.world.sound.coin_sound.play();
                 }
@@ -245,6 +247,7 @@ class Collision extends MovableObject{
             clearInterval(smallEnemy.smallChickenJump);
             clearInterval(smallEnemy.moveSmallChicken);
             clearInterval(smallEnemy.animateSmallChicken);
+            this.world.score.score += 50;
             smallEnemy.loadImage('img/3_enemies_chicken/chicken_small/2_dead/dead.png');
             smallEnemy.smallChickenDefeated = true;
             setTimeout(() => {
@@ -262,6 +265,7 @@ class Collision extends MovableObject{
             if(!this.world.sound.playSound) {
                 this.world.sound.chicken_colliding_sound.play();
             }
+            this.world.score.score += 100;
             clearInterval(enemy.moveChicken);
             clearInterval(enemy.animateChicken);
             enemy.loadImage('img/3_enemies_chicken/chicken_normal/2_dead/dead.png');

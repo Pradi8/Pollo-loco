@@ -17,9 +17,9 @@ function init() {
 /**
  * This function disables the context menu
  */
-document.addEventListener('contextmenu', function(event) {
-    event.preventDefault();
-});
+// document.addEventListener('contextmenu', function(event) {
+//     event.preventDefault();
+// });
 
 /**
  * Sets an interval with a ID and push it into an array.

@@ -5,8 +5,8 @@ class Timer {
 
    constructor(ctx) {
       this.ctx = ctx;
-      this.x = 320;
-      this.y = 50;
+      this.x = 450;
+      this.y = 40;
     }
 
    // Starts the timer and increases secondsPassed every second
@@ -25,11 +25,9 @@ class Timer {
    drawTimer() {
       let minutes = Math.floor(this.secondsPassed / 60);
       let seconds = this.secondsPassed % 60;
-
-      let time = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-
-      this.ctx.font = "30px Arial";
-      this.ctx.fillStyle = "black";
+      let time = 'Time :  ' + `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      this.ctx.font = "36px cowboy";
+      this.ctx.fillStyle = "#f2a409";
       this.ctx.fillText(time, this.x, this.y);
     }
 }
